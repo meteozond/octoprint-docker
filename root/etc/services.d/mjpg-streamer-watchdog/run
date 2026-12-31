@@ -1,0 +1,21 @@
+#!/usr/bin/with-contenv sh
+# When the camera drops off the USB bus, mjpg_streamer stops grabbing frames but
+# keeps running, so s6 has nothing to restart (#266). Ask it for a snapshot every
+# 30 seconds and restart it after two failures in a row.
+
+failures=0
+
+while sleep 30; do
+  if curl -fsS -m 10 -o /dev/null 'http://127.0.0.1:8080/?action=snapshot' 2>/dev/null; then
+    failures=0
+    continue
+  fi
+
+  failures=$((failures + 1))
+  if [ "$failures" -ge 2 ]; then
+    echo "mjpg-streamer returns no frames, restarting it"
+    # SIGKILL, because a stuck mjpg_streamer may not react to SIGTERM
+    s6-svc -k /run/service/mjpg-streamer
+    failures=0
+  fi
+done

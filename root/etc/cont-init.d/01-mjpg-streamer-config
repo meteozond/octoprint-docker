@@ -4,5 +4,5 @@
 
 # disable mjpg-streamer service if not enabled
 if ! $ENABLE_MJPG_STREAMER; then
-  rm -rf /etc/services.d/mjpg-streamer
+  rm -rf /etc/services.d/mjpg-streamer /etc/services.d/mjpg-streamer-watchdog
 fi

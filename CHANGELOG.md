@@ -1,3 +1,10 @@
+## Unreleased
+
+### Changes
+
+- The main image restarts mjpg-streamer when it stops returning frames, for example after the camera dropped off the
+  USB bus (#266).
+
 ## 4.0.0
 December 1, 2026
 

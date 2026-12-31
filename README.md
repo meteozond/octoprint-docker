@@ -117,6 +117,10 @@ URLs for reaching the camera from outside the container are:
 - Stream: `http://dockerIP:dockerport/webcam/?action=stream`
 - Snapshot: `http://dockerIP:dockerport/webcam/?action=snapshot`
 
+If the camera stops delivering frames, for example after it dropped off the USB bus, the container restarts
+mjpg-streamer by itself within about a minute and a half. The camera also has to be visible inside the container
+again under the same `CAMERA_DEV` path.
+
 See [container Environment Variables](#container-environment-variables) for a full list of webcam configuration options configured with docker.
 
 #### Container Environment Variables
